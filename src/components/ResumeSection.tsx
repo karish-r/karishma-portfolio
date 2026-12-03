@@ -420,4 +420,4 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
       </div>
     </div>
   );
-          }
+}
