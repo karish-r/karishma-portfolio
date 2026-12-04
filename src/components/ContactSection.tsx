@@ -1,15 +1,30 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Check, Code2, Copy, Github, Linkedin, Mail } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 
 export function ContactSection() {
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(PROFILE.contact.email);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopied(false);
+        copyTimerRef.current = null;
+      }, 2000);
     } catch {
       // Clipboard API unavailable; mailto link remains active
     }
@@ -76,7 +91,7 @@ export function ContactSection() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  aria-label="Copy email address"
+                  aria-label={copied ? 'Email address copied' : 'Copy email address'}
                   className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900/70 px-3.5 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-slate-500 hover:text-white cursor-pointer"
                 >
                   {copied ? (
@@ -91,6 +106,9 @@ export function ContactSection() {
                     </>
                   )}
                 </button>
+                <span className="sr-only" aria-live="polite">
+                  {copied ? 'Email address copied to clipboard.' : ''}
+                </span>
 
                 <a
                   href={`mailto:${PROFILE.contact.email}`}

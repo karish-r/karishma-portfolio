@@ -1,6 +1,7 @@
-import { useEffect } from 'react';
-import { ArrowUpRight, CheckCircle2, Github, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight, CheckCircle2, Github, Layers, X } from 'lucide-react';
 import type { ProjectItem } from '../data/portfolio';
+import { useAccessibleModal } from '../hooks/useAccessibleModal';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -8,14 +9,14 @@ interface ProjectModalProps {
 }
 
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const [imgError, setImgError] = useState(false);
+
+  useAccessibleModal(Boolean(project), onClose, dialogRef);
+
   useEffect(() => {
-    if (!project) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [project, onClose]);
+    setImgError(false);
+  }, [project?.id]);
 
   if (!project) return null;
 
@@ -28,7 +29,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
       onClick={onClose}
     >
       <div
-        className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-800 bg-[#0D1425] p-6 sm:p-8 shadow-2xl"
+        ref={dialogRef}
+        tabIndex={-1}
+        className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-800 bg-[#0D1425] p-6 sm:p-8 shadow-2xl focus:outline-none"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 border-b border-slate-800/80 pb-5">
@@ -54,12 +57,21 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
         {project.image && (
           <div className="mt-6 overflow-hidden rounded-xl border border-slate-800 bg-[#080C16] aspect-[4/3]">
-            <img
-              src={project.image}
-              alt={project.imageAlt ?? project.title}
-              referrerPolicy="no-referrer"
-              className="h-full w-full object-cover"
-            />
+            {imgError ? (
+              <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#0F172A] to-[#090D16] p-6 text-center">
+                <Layers className="h-8 w-8 text-blue-400" aria-hidden="true" />
+                <p className="mt-3 font-display text-sm font-medium text-slate-200">
+                  {project.title}
+                </p>
+              </div>
+            ) : (
+              <img
+                src={project.image}
+                alt={project.imageAlt ?? project.title}
+                onError={() => setImgError(true)}
+                className="h-full w-full object-cover"
+              />
+            )}
           </div>
         )}
 

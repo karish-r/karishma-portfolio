@@ -79,7 +79,6 @@ function ProjectVisual({ project }: { project: ProjectItem }) {
     <img
       src={project.image}
       alt={project.imageAlt ?? project.title}
-      referrerPolicy="no-referrer"
       onError={() => setImgError(true)}
       loading="lazy"
       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
@@ -116,10 +115,10 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                 type="button"
                 onClick={() => onSelectProject(project)}
                 aria-label={`Inspect ${project.title} details`}
-                className="relative aspect-[4/3] w-full overflow-hidden border-b border-slate-800/80 bg-[#080C16] cursor-pointer text-left"
+                className="group/preview relative aspect-[4/3] w-full overflow-hidden border-b border-slate-800/80 bg-[#080C16] cursor-pointer text-left"
               >
                 <ProjectVisual project={project} />
-                <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-lg bg-[#080C16]/85 px-2.5 py-1.5 text-xs font-medium text-slate-200 opacity-0 backdrop-blur-sm transition-opacity duration-150 group-hover:opacity-100">
+                <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-lg bg-[#080C16]/85 px-2.5 py-1.5 text-xs font-medium text-slate-200 opacity-0 backdrop-blur-sm transition-opacity duration-150 group-hover/preview:opacity-100 group-focus-visible/preview:opacity-100">
                   <Maximize2 className="h-3.5 w-3.5 text-blue-400" aria-hidden="true" />
                   <span>Details</span>
                 </span>

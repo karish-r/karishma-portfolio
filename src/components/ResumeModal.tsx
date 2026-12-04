@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Download, FileWarning, X } from 'lucide-react';
 import { ACHIEVEMENTS, CERTIFICATIONS, EDUCATION, PROFILE, PROJECTS, SKILL_GROUPS } from '../data/portfolio';
+import { useAccessibleModal } from '../hooks/useAccessibleModal';
 
 interface ResumeModalProps {
   open: boolean;
@@ -9,6 +10,9 @@ interface ResumeModalProps {
 
 export function ResumeModal({ open, onClose }: ResumeModalProps) {
   const [status, setStatus] = useState<'checking' | 'available' | 'missing'>('checking');
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  useAccessibleModal(open, onClose, dialogRef);
 
   useEffect(() => {
     if (!open) return;
@@ -30,15 +34,10 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
         if (!cancelled) setStatus('missing');
       });
 
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
     return () => {
       cancelled = true;
-      window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) return null;
 
@@ -51,7 +50,9 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
       onClick={onClose}
     >
       <div
-        className="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-slate-800 bg-[#0D1425] shadow-2xl"
+        ref={dialogRef}
+        tabIndex={-1}
+        className="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-slate-800 bg-[#0D1425] shadow-2xl focus:outline-none"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between gap-4 border-b border-slate-800/80 px-6 py-4">
@@ -67,24 +68,26 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
 
           <div className="flex items-center gap-3">
             {status === 'available' && (
-              <a
-                href={PROFILE.resumePath}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hidden sm:inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-slate-500 hover:text-white"
-              >
-                <span>Open in New Tab</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
+              <>
+                <a
+                  href={PROFILE.resumePath}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hidden sm:inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-slate-500 hover:text-white"
+                >
+                  <span>Open in New Tab</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+                <a
+                  href={PROFILE.resumePath}
+                  download={PROFILE.resumeFileName}
+                  className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-500"
+                >
+                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Download PDF</span>
+                </a>
+              </>
             )}
-            <a
-              href={PROFILE.resumePath}
-              download={PROFILE.resumeFileName}
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-500"
-            >
-              <Download className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Download PDF</span>
-            </a>
             <button
               type="button"
               onClick={onClose}
@@ -120,13 +123,10 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                 />
                 <div>
                   <p className="font-medium text-slate-100">
-                    PDF file pending upload at{' '}
-                    <code className="font-mono text-xs text-blue-400">
-                      /public/assets/Karishma_R_Resume.pdf
-                    </code>
+                    PDF resume unavailable for inline preview
                   </p>
                   <p className="mt-1 text-xs leading-relaxed text-slate-400">
-                    Once the PDF file is added to <code className="font-mono">public/assets/Karishma_R_Resume.pdf</code>, this viewer will automatically display the document. Below is the current verified summary.
+                    Ensure <code className="font-mono text-blue-400">src/assets/Karishma_R_Resume.pdf</code> is present and served as <code className="font-mono">application/pdf</code>. Below is the current verified summary.
                   </p>
                 </div>
               </div>

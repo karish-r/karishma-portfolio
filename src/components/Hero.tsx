@@ -1,6 +1,7 @@
 import { ArrowDownRight, Download, Github, Linkedin, Code2, Mail } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { PROFILE } from '../data/portfolio';
+import resumePDF from '../assets/Karishma_R_Resume.pdf';
 
 export function Hero() {
   const prefersReducedMotion = useReducedMotion();
@@ -54,8 +55,8 @@ export function Hero() {
               </a>
 
               <a
-                href={PROFILE.resumePath}
-                download={PROFILE.resumeFileName}
+                href={resumePDF}
+                download="Karishma_R_Resume.pdf"
                 className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-slate-700/80 bg-slate-900/60 px-5 py-2.5 text-sm font-medium text-slate-100 transition-colors duration-150 hover:border-slate-500 hover:bg-slate-800/70 whitespace-nowrap shrink-0"
               >
                 <Download className="h-4 w-4 text-blue-400" aria-hidden="true" />

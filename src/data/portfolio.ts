@@ -1,3 +1,7 @@
+import resumePdf from '../assets/Karishma_R_Resume.pdf';
+import graphicsEditorImage from '../assets/images/project_graphics_editor_1796211561585.jpg';
+import hospitalManagementImage from '../assets/images/project_hospital_management_1796211560012.jpg';
+
 export interface EducationItem {
   id: string;
   degree: string;
@@ -51,7 +55,7 @@ export const PROFILE = {
     'My academic and independent project work centers on understanding core engineering fundamentals—ranging from low-level memory management and coordinate geometry in C to relational schema integrity in MySQL and data analysis workflows in Python.',
     'I enjoy learning new technologies systematically and applying them to build clear, practical, and reliable software solutions.',
   ],
-  resumePath: '/assets/Karishma_R_Resume.pdf',
+  resumePath: resumePdf,
   resumeFileName: 'Karishma_R_Resume.pdf',
   contact: {
     email: 'rkarish0606@gmail.com',
@@ -139,7 +143,7 @@ export const PROJECTS: ProjectItem[] = [
       'Implemented relational database constraints to maintain referential and record-level data integrity.',
       'Built parameterized CRUD queries for reliable patient registration, medical records, and administrative workflows.',
     ],
-    image: '/src/assets/images/project_hospital_management_1796211560012.jpg',
+    image: hospitalManagementImage,
     imageAlt:
       'Isometric relational database schema visualization for Hospital Management System',
     previewType: 'image',
@@ -158,7 +162,7 @@ export const PROJECTS: ProjectItem[] = [
       'Applied fundamental computer graphics algorithms and 2D coordinate geometry calculations.',
       'Managed dynamic shapes and application state using structured memory management in C.',
     ],
-    image: '/src/assets/images/project_graphics_editor_1796211561585.jpg',
+    image: graphicsEditorImage,
     imageAlt:
       '2D coordinate grid visualization showing lines, triangles, rectangles, and circles',
     previewType: 'image',
