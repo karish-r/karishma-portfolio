@@ -2,7 +2,6 @@
 import { useEffect, useState } from 'react';
 import {
   ArrowUpRight,
-  Download,
   FileWarning,
   X,
 } from 'lucide-react';
@@ -17,7 +16,6 @@ import {
 } from '../data/portfolio';
 
 // Import PDF from the existing src/assets directory.
-// Vite automatically bundles the PDF during deployment.
 const resumePDF = new URL(
   '../assets/Karishma_R_Resume.pdf',
   import.meta.url
@@ -33,9 +31,6 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
     'checking' | 'available' | 'missing'
   >('checking');
 
-  const [isDownloading, setIsDownloading] = useState(false);
-  const [downloadError, setDownloadError] = useState('');
-
   // Check whether the resume PDF is available.
   useEffect(() => {
     if (!open) return;
@@ -43,7 +38,6 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
     let cancelled = false;
 
     setStatus('checking');
-    setDownloadError('');
 
     fetch(resumePDF, { method: 'HEAD' })
       .then((res) => {
@@ -79,68 +73,6 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [open, onClose]);
-
-  // Download PDF using a Blob URL.
-  const handleDownload = async () => {
-    if (isDownloading) return;
-
-    setIsDownloading(true);
-    setDownloadError('');
-
-    let blobUrl: string | null = null;
-
-    try {
-      const response = await fetch(resumePDF);
-
-      if (!response.ok) {
-        throw new Error('Unable to fetch resume PDF.');
-      }
-
-      const blob = await response.blob();
-
-      if (blob.size === 0) {
-        throw new Error('The resume PDF is empty.');
-      }
-
-      const pdfBlob = new Blob([blob], {
-        type: 'application/pdf',
-      });
-
-      blobUrl = window.URL.createObjectURL(pdfBlob);
-
-      const link = document.createElement('a');
-
-      link.href = blobUrl;
-      link.download = 'Karishma_R_Resume.pdf';
-      link.style.display = 'none';
-
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-
-      // Allow the browser time to process the download.
-      const urlToRevoke = blobUrl;
-
-      window.setTimeout(() => {
-        window.URL.revokeObjectURL(urlToRevoke);
-      }, 60000);
-
-      blobUrl = null;
-
-    } catch (error) {
-      console.error('Resume download error:', error);
-
-      setDownloadError(
-        'Unable to download the resume. Please try again or use Open in New Tab.'
-      );
-
-      if (blobUrl) {
-        window.URL.revokeObjectURL(blobUrl);
-      }
-    } finally {
-      setIsDownloading(false);
-    }
-  };
 
   if (!open) return null;
 
@@ -192,28 +124,6 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
               </a>
             )}
 
-            {/* Download PDF */}
-            <button
-              type="button"
-              onClick={handleDownload}
-              disabled={
-                isDownloading ||
-                status !== 'available'
-              }
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              <Download
-                className="h-3.5 w-3.5"
-                aria-hidden="true"
-              />
-
-              <span>
-                {isDownloading
-                  ? 'Preparing PDF...'
-                  : 'Download PDF'}
-              </span>
-            </button>
-
             {/* Close Modal */}
             <button
               type="button"
@@ -239,22 +149,11 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
 
           {/* PDF Available */}
           {status === 'available' && (
-            <>
-              <iframe
-                src={resumePDF}
-                title="Karishma R. Resume PDF"
-                className="h-[68vh] w-full rounded-xl border border-slate-800 bg-slate-950"
-              />
-
-              {downloadError && (
-                <div
-                  role="alert"
-                  className="mt-4 rounded-xl border border-red-900/60 bg-red-950/30 p-3 text-xs text-red-300"
-                >
-                  {downloadError}
-                </div>
-              )}
-            </>
+            <iframe
+              src={resumePDF}
+              title="Karishma R. Resume PDF"
+              className="h-[68vh] w-full rounded-xl border border-slate-800 bg-slate-950"
+            />
           )}
 
           {/* PDF Missing */}
