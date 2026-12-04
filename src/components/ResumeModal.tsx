@@ -1,6 +1,11 @@
  
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, Download, FileWarning, X } from 'lucide-react';
+import {
+  ArrowUpRight,
+  FileWarning,
+  X,
+} from 'lucide-react';
+
 import {
   ACHIEVEMENTS,
   CERTIFICATIONS,
@@ -11,7 +16,7 @@ import {
 } from '../data/portfolio';
 
 // Import the resume PDF from src/assets.
-// Vite will automatically bundle this file during production builds.
+// Vite automatically bundles this file during deployment.
 const resumePDF = new URL(
   '../assets/Karishma_R_Resume.pdf',
   import.meta.url
@@ -27,6 +32,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
     'checking' | 'available' | 'missing'
   >('checking');
 
+  // Check whether the resume PDF is available.
   useEffect(() => {
     if (!open) return;
 
@@ -99,7 +105,6 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
           </div>
 
           <div className="flex items-center gap-3">
-
             {/* Open in New Tab */}
             {status === 'available' && (
               <a
@@ -117,20 +122,6 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
               </a>
             )}
 
-            {/* Download Resume */}
-            <a
-              href={resumePDF}
-              download={PROFILE.resumeFileName}
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-500"
-            >
-              <Download
-                className="h-3.5 w-3.5"
-                aria-hidden="true"
-              />
-
-              <span>Download PDF</span>
-            </a>
-
             {/* Close Modal */}
             <button
               type="button"
@@ -140,13 +131,11 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
             >
               <X className="h-5 w-5" />
             </button>
-
           </div>
         </div>
 
         {/* Modal Content */}
         <div className="flex-1 overflow-y-auto p-6">
-
           {/* Checking PDF */}
           {status === 'checking' && (
             <div className="flex h-80 items-center justify-center text-sm text-slate-400">
@@ -166,7 +155,6 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
           {/* PDF Missing / Loading Error */}
           {status === 'missing' && (
             <div className="space-y-6">
-
               <div className="flex items-start gap-3 rounded-xl border border-slate-800 bg-[#080C16] p-4 text-sm text-slate-300">
                 <FileWarning
                   className="mt-0.5 h-5 w-5 text-blue-400 shrink-0"
@@ -187,7 +175,6 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
 
               {/* Resume Summary */}
               <div className="rounded-xl border border-slate-800/80 bg-[#0A0F1C] p-6 space-y-6 text-sm">
-
                 {/* Profile */}
                 <div className="border-b border-slate-800/80 pb-4">
                   <h4 className="font-display text-xl font-bold text-slate-50">
@@ -283,7 +270,6 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
 
                 {/* Certifications and Achievements */}
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-
                   {/* Certifications */}
                   <div>
                     <h5 className="font-display text-xs font-semibold uppercase tracking-wider text-slate-400">
@@ -311,12 +297,10 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                       ))}
                     </ul>
                   </div>
-
                 </div>
               </div>
             </div>
           )}
-
         </div>
       </div>
     </div>
