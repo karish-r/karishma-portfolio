@@ -1,14 +1,8 @@
-<<<<<<< HEAD
+
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Download, FileWarning, X } from 'lucide-react';
-import { ACHIEVEMENTS, CERTIFICATIONS, EDUCATION, PROFILE, PROJECTS, SKILL_GROUPS } from '../data/portfolio';
-import { useAccessibleModal } from '../hooks/useAccessibleModal';
-=======
-
-import { useEffect, useState } from 'react';
-
 import {
   ArrowUpRight,
+  Download,
   FileWarning,
   X,
 } from 'lucide-react';
@@ -22,33 +16,21 @@ import {
   SKILL_GROUPS,
 } from '../data/portfolio';
 
-// Resume PDF location
-const resumePDF = new URL(
-  '../assets/Karishma_R_Resume.pdf',
-  import.meta.url
-).href;
->>>>>>> e04cac8fa5893974815cd7769e49dbcb06355dfc
+import { useAccessibleModal } from '../hooks/useAccessibleModal';
 
 interface ResumeModalProps {
   open: boolean;
   onClose: () => void;
 }
 
-<<<<<<< HEAD
 export function ResumeModal({ open, onClose }: ResumeModalProps) {
-  const [status, setStatus] = useState<'checking' | 'available' | 'missing'>('checking');
-  const dialogRef = useRef<HTMLDivElement>(null);
-
-  useAccessibleModal(open, onClose, dialogRef);
-=======
-export function ResumeModal({
-  open,
-  onClose,
-}: ResumeModalProps) {
   const [status, setStatus] = useState<
     'checking' | 'available' | 'missing'
   >('checking');
->>>>>>> e04cac8fa5893974815cd7769e49dbcb06355dfc
+
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  useAccessibleModal(open, onClose, dialogRef);
 
   // Check PDF availability
   useEffect(() => {
@@ -58,7 +40,7 @@ export function ResumeModal({
 
     setStatus('checking');
 
-    fetch(resumePDF, { method: 'HEAD' })
+    fetch(PROFILE.resumePath, { method: 'HEAD' })
       .then((res) => {
         if (cancelled) return;
 
@@ -80,18 +62,6 @@ export function ResumeModal({
         }
       });
 
-<<<<<<< HEAD
-=======
-    // Close modal using Escape key
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose();
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-
->>>>>>> e04cac8fa5893974815cd7769e49dbcb06355dfc
     return () => {
       cancelled = true;
     };
@@ -113,10 +83,8 @@ export function ResumeModal({
         className="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-slate-800 bg-[#0D1425] shadow-2xl focus:outline-none"
         onClick={(e) => e.stopPropagation()}
       >
-
         {/* Modal Header */}
         <div className="flex items-center justify-between gap-4 border-b border-slate-800/80 px-6 py-4">
-
           <div>
             <h3
               id="resume-modal-title"
@@ -131,10 +99,7 @@ export function ResumeModal({
           </div>
 
           <div className="flex items-center gap-3">
-
-            {/* Open in New Tab */}
             {status === 'available' && (
-<<<<<<< HEAD
               <>
                 <a
                   href={PROFILE.resumePath}
@@ -143,36 +108,27 @@ export function ResumeModal({
                   className="hidden sm:inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-slate-500 hover:text-white"
                 >
                   <span>Open in New Tab</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <ArrowUpRight
+                    className="h-3.5 w-3.5"
+                    aria-hidden="true"
+                  />
                 </a>
+
                 <a
                   href={PROFILE.resumePath}
                   download={PROFILE.resumeFileName}
                   className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-500"
                 >
-                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Download
+                    className="h-3.5 w-3.5"
+                    aria-hidden="true"
+                  />
                   <span>Download PDF</span>
                 </a>
               </>
             )}
-=======
-              <a
-                href={resumePDF}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hidden sm:inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-slate-500 hover:text-white"
-              >
-                <span>Open in New Tab</span>
-
-                <ArrowUpRight
-                  className="h-3.5 w-3.5"
-                  aria-hidden="true"
-                />
-              </a>
-            )}
 
             {/* Close Modal */}
->>>>>>> e04cac8fa5893974815cd7769e49dbcb06355dfc
             <button
               type="button"
               onClick={onClose}
@@ -181,13 +137,11 @@ export function ResumeModal({
             >
               <X className="h-5 w-5" />
             </button>
-
           </div>
         </div>
 
         {/* Modal Content */}
         <div className="flex-1 overflow-y-auto p-6">
-
           {/* Checking PDF */}
           {status === 'checking' && (
             <div className="flex h-80 items-center justify-center text-sm text-slate-400">
@@ -198,7 +152,7 @@ export function ResumeModal({
           {/* PDF Available */}
           {status === 'available' && (
             <iframe
-              src={resumePDF}
+              src={PROFILE.resumePath}
               title="Karishma R. Resume PDF"
               className="h-[68vh] w-full rounded-xl border border-slate-800 bg-slate-950"
             />
@@ -207,9 +161,7 @@ export function ResumeModal({
           {/* PDF Missing */}
           {status === 'missing' && (
             <div className="space-y-6">
-
               <div className="flex items-start gap-3 rounded-xl border border-slate-800 bg-[#080C16] p-4 text-sm text-slate-300">
-
                 <FileWarning
                   className="mt-0.5 h-5 w-5 text-blue-400 shrink-0"
                   aria-hidden="true"
@@ -217,31 +169,21 @@ export function ResumeModal({
 
                 <div>
                   <p className="font-medium text-slate-100">
-<<<<<<< HEAD
-                    PDF resume unavailable for inline preview
-=======
                     Unable to load your resume PDF.
->>>>>>> e04cac8fa5893974815cd7769e49dbcb06355dfc
                   </p>
 
                   <p className="mt-1 text-xs leading-relaxed text-slate-400">
-<<<<<<< HEAD
-                    Ensure <code className="font-mono text-blue-400">src/assets/Karishma_R_Resume.pdf</code> is present and served as <code className="font-mono">application/pdf</code>. Below is the current verified summary.
-=======
-                    Please try again later. Your resume summary
+                    Please check that Karishma_R_Resume.pdf
+                    exists in src/assets. Your resume summary
                     is available below.
->>>>>>> e04cac8fa5893974815cd7769e49dbcb06355dfc
                   </p>
                 </div>
-
               </div>
 
               {/* Resume Summary */}
               <div className="rounded-xl border border-slate-800/80 bg-[#0A0F1C] p-6 space-y-6 text-sm">
-
                 {/* Profile */}
                 <div className="border-b border-slate-800/80 pb-4">
-
                   <h4 className="font-display text-xl font-bold text-slate-50">
                     {PROFILE.name}
                   </h4>
@@ -253,24 +195,20 @@ export function ResumeModal({
                   <p className="mt-1 text-xs text-slate-400">
                     {PROFILE.location} · {PROFILE.contact.email}
                   </p>
-
                 </div>
 
                 {/* Education */}
                 <div>
-
                   <h5 className="font-display text-xs font-semibold uppercase tracking-wider text-slate-400">
                     Education
                   </h5>
 
                   <div className="mt-2 space-y-2">
-
                     {EDUCATION.map((edu) => (
                       <div
                         key={edu.id}
                         className="flex flex-col sm:flex-row sm:justify-between gap-1"
                       >
-
                         <div>
                           <p className="font-medium text-slate-100">
                             {edu.degree}
@@ -282,59 +220,48 @@ export function ResumeModal({
                         </div>
 
                         <div className="text-xs font-mono tabular-nums text-slate-300 sm:text-right">
-
                           <p>{edu.period}</p>
 
                           <p className="text-blue-400">
                             {edu.highlights
                               .map(
-                                (h) =>
-                                  `${h.label}: ${h.value}`
+                                (h) => `${h.label}: ${h.value}`
                               )
                               .join(' · ')}
                           </p>
-
                         </div>
                       </div>
                     ))}
-
                   </div>
                 </div>
 
                 {/* Technical Skills */}
                 <div>
-
                   <h5 className="font-display text-xs font-semibold uppercase tracking-wider text-slate-400">
                     Technical Skills
                   </h5>
 
                   <div className="mt-2 space-y-1.5 text-xs text-slate-300">
-
                     {SKILL_GROUPS.map((group) => (
                       <p key={group.id}>
                         <span className="font-medium text-slate-100">
                           {group.category}:{' '}
                         </span>
-
                         {group.items.join(', ')}
                       </p>
                     ))}
-
                   </div>
                 </div>
 
                 {/* Projects */}
                 <div>
-
                   <h5 className="font-display text-xs font-semibold uppercase tracking-wider text-slate-400">
                     Projects
                   </h5>
 
                   <ul className="mt-2 space-y-2 text-xs text-slate-300">
-
                     {PROJECTS.map((project) => (
                       <li key={project.id}>
-
                         <span className="font-medium text-slate-100">
                           {project.title}
                         </span>{' '}
@@ -342,60 +269,45 @@ export function ResumeModal({
                         <span className="text-slate-400">
                           ({project.technologies.join(', ')})
                         </span>{' '}
-
                         — {project.summary}
-
                       </li>
                     ))}
-
                   </ul>
                 </div>
 
                 {/* Certifications and Achievements */}
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-
-                  {/* Certifications */}
                   <div>
-
                     <h5 className="font-display text-xs font-semibold uppercase tracking-wider text-slate-400">
                       Certifications
                     </h5>
 
                     <ul className="mt-2 space-y-1 text-xs text-slate-300">
-
                       {CERTIFICATIONS.map((c) => (
                         <li key={c.id}>
                           {c.title} — {c.issuer} ({c.year})
                         </li>
                       ))}
-
                     </ul>
                   </div>
 
-                  {/* Achievements */}
                   <div>
-
                     <h5 className="font-display text-xs font-semibold uppercase tracking-wider text-slate-400">
                       Achievements
                     </h5>
 
                     <ul className="mt-2 space-y-1 text-xs text-slate-300">
-
                       {ACHIEVEMENTS.map((a, idx) => (
                         <li key={idx}>{a}</li>
                       ))}
-
                     </ul>
                   </div>
-
                 </div>
               </div>
             </div>
           )}
-
         </div>
       </div>
     </div>
   );
-           }
-                 
+}
