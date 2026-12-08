@@ -75,6 +75,16 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           </div>
         )}
 
+        {project.galleryImages && project.galleryImages.length > 0 && (
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="More project screenshots">
+            {project.galleryImages.map((image) => (
+              <figure key={image.src} className="overflow-hidden rounded-lg border border-slate-800 bg-[#080C16]">
+                <img src={image.src} alt={image.alt} loading="lazy" className="aspect-video h-full w-full object-cover" />
+              </figure>
+            ))}
+          </div>
+        )}
+
         <div className="mt-6">
           <p className="text-sm leading-relaxed text-slate-200">{project.summary}</p>
 

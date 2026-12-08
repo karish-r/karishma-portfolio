@@ -1,6 +1,11 @@
 import resumePdf from '../assets/Karishma_R_Resume.pdf';
 import graphicsEditorImage from '../assets/images/project_graphics_editor_1796211561585.jpg';
 import hospitalManagementImage from '../assets/images/project_hospital_management_1796211560012.jpg';
+import careerPilotPreview from '../assets/images/careerpilot-explorer.png';
+import careerPilotProfile from '../assets/images/careerpilot-profile.png';
+import careerPilotSkillGap from '../assets/images/careerpilot-skill-gap.png';
+import careerPilotRoadmap from '../assets/images/careerpilot-roadmap.png';
+import careerPilotResources from '../assets/images/careerpilot-learning-resources.png';
 
 export interface EducationItem {
   id: string;
@@ -26,6 +31,7 @@ export interface ProjectItem {
   details: string[];
   image?: string;
   imageAlt?: string;
+  galleryImages?: { src: string; alt: string }[];
   previewType: 'image' | 'portfolio-wireframe';
   githubUrl: string;
   isRepoSpecific: boolean;
@@ -184,6 +190,32 @@ export const PROJECTS: ProjectItem[] = [
     previewType: 'portfolio-wireframe',
     githubUrl: 'https://github.com/karish-r',
     isRepoSpecific: false,
+  },
+  {
+    id: 'careerpilot',
+    title: 'CareerPilot – Pathway to Career Readiness',
+    category: 'Career Development & EdTech',
+    technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Supabase', 'Lucide React'],
+    summary:
+      'Developed CareerPilot, a career-readiness platform that helps students evaluate their skills against career goals, identify areas to improve, build personalized learning roadmaps, explore curated resources, and track progress towards internships and placements.',
+    details: [
+      'Provides student profile management and a skill-gap analyzer to compare current competencies with the requirements of a selected career role.',
+      'Creates personalized 3-, 6-, or 12-month learning roadmaps with structured stages, milestones, and recommended resources for each topic.',
+      'Brings together curated learning resources, progress tracking, and placement preparation for technical interviews, aptitude, and communication skills.',
+      'Helps students monitor completed and pending activities, review remaining skill gaps, and export printable roadmap PDFs.',
+    ],
+    image: careerPilotPreview,
+    imageAlt: 'CareerPilot Career Explorer showing career paths and role recommendations',
+    galleryImages: [
+      { src: careerPilotProfile, alt: 'CareerPilot student profile and profile completion form' },
+      { src: careerPilotSkillGap, alt: 'CareerPilot skill gap analyzer and overall skill match' },
+      { src: careerPilotRoadmap, alt: 'CareerPilot personalized six-month AI roadmap' },
+      { src: careerPilotResources, alt: 'CareerPilot learning resources library' },
+    ],
+    previewType: 'image',
+    githubUrl: 'https://github.com/karish-r/pathway-to-career-readiness',
+    isRepoSpecific: true,
+    liveDemoUrl: 'https://pathway-to-career-readiness.vercel.app/',
   },
 ];
 
