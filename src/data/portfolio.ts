@@ -87,8 +87,8 @@ export const EDUCATION: EducationItem[] = [
     location: 'Bengaluru',
     period: 'Expected Graduation: 2029',
     highlights: [
-      { label: 'Semester 1 SGPA', value: '9.70/10' },
-      { label: 'Semester 2 SGPA', value: '9.95/10' },
+      { label: 'Semester 1', value: '90%' },
+      { label: 'Semester 2 ', value: '90%' },
     ],
   },
   {
@@ -247,8 +247,8 @@ export const CERTIFICATIONS: CertificationItem[] = [
 ];
 
 export const ACHIEVEMENTS: string[] = [
-  'Semester 1 SGPA: 9.70/10',
-  'Semester 2 SGPA: 9.95/10',
+  'Semester 1 :90%',
+  'Semester 2 :90%',
   'Completed four certifications in Python, data structures, data analysis and visualization.',
   'Developed independent projects using Python, C, SQL and web technologies.',
 ];
